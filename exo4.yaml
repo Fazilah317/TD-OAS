@@ -1,0 +1,76 @@
+openapi: 3.0.3
+info:
+  title: Recherche de produits
+  version: 1.0.0
+
+paths:
+  /products:
+    get:
+      summary: Recherche de produits
+      description: Retourne une liste de produits selon un terme de recherche et une limite.
+      parameters:
+        - $ref: '#/components/parameters/LimitParam'
+        - $ref: '#/components/parameters/SearchQueryParam'
+      responses:
+        '200':
+          description: Liste des produits trouvés
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Product'
+              examples:
+                multipleProducts:
+                  summary: Plusieurs produits
+                  value:
+                    - name: "Pommes bio"
+                      expiration_datetime: "2025-09-30T23:59:59Z"
+                      price: 2.99
+                    - name: "Lait entier"
+                      expiration_datetime: "2025-10-10T12:00:00Z"
+                      price: 1.50
+                emptyList:
+                  summary: Aucun produit trouvé
+                  value: []
+
+components:
+  schemas:
+    Product:
+      type: object
+      properties:
+        name:
+          type: string
+          example: "Yaourt nature"
+        expiration_datetime:
+          type: string
+          format: date-time
+          example: "2025-12-31T23:59:59Z"
+        price:
+          type: number
+          format: float
+          example: 3.45
+      required:
+        - name
+        - expiration_datetime
+        - price
+
+  parameters:
+    LimitParam:
+      name: limit
+      in: query
+      description: Nombre maximum d’éléments à retourner
+      required: false
+      schema:
+        type: integer
+        minimum: 1
+        example: 10
+
+    SearchQueryParam:
+      name: q
+      in: query
+      description: Terme de recherche pour filtrer les produits
+      required: false
+      schema:
+        type: string
+        example: "fromage"

@@ -1,0 +1,30 @@
+
+openapi: 3.0.3
+info:
+  title: API Produits et Commandes
+  version: 1.0.0
+
+tags:
+  - name: Products
+    description: Opérations liées aux produits
+  - name: Orders
+    description: Opérations liées aux commandes
+
+paths:
+  /products:
+    get:
+      tags:
+        - Products
+      summary: Liste des produits
+      parameters:
+        - $ref: '#/components/parameters/LimitParam'
+        - $ref: '#/components/parameters/SearchQueryParam'
+      responses:
+        '200':
+          description: Liste des produits trouvés
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Product'

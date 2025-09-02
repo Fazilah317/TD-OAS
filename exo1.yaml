@@ -1,0 +1,18 @@
+openapi: 3.0.3
+info:
+  title: Ping API
+  version: 1.0.0
+  description: Une API simple pour tester la connectivité. Elle retourne "pong" quand on appelle /ping.
+
+paths:
+  /ping:
+    get:
+      summary: Vérifie si le service est actif
+      responses:
+        '200':
+          description: Réponse réussie avec "pong"
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: pong
